@@ -120,10 +120,15 @@ data "aws_iam_policy_document" "idp_event_exporter_get_ssm_parameters" {
 }
 
 resource "aws_ssm_parameter" "idp_event_exporter_key_json" {
-  name  = "idp_event_exporter_key_json"
-  type  = "SecureString"
-  value = var.idp_event_exporter_key_json
-  tags  = local.core_tags
+  name             = "idp_event_exporter_key_json"
+  type             = "SecureString"
+  value_wo         = var.idp_event_exporter_key_json
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 #
