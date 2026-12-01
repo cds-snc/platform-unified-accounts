@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.7.2](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.1...v1.7.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* create distinct IAM policies for idp and portal ([#446](https://github.com/cds-snc/platform-unified-accounts/issues/446)) ([9e5a256](https://github.com/cds-snc/platform-unified-accounts/commit/9e5a2565b90b0611a0bfd5814ed9940144dcde3d))
+* **deps:** update all minor dependencies ([#450](https://github.com/cds-snc/platform-unified-accounts/issues/450)) ([4b843b0](https://github.com/cds-snc/platform-unified-accounts/commit/4b843b0e1f9649744afb58e9dcd8b16cbe5e1109))
+* **deps:** update all minor dependencies ([#455](https://github.com/cds-snc/platform-unified-accounts/issues/455)) ([ce139d3](https://github.com/cds-snc/platform-unified-accounts/commit/ce139d3f9336a62d5d59ececdba412b4adac3cd1))
+* **deps:** update all patch dependencies ([#449](https://github.com/cds-snc/platform-unified-accounts/issues/449)) ([50499ff](https://github.com/cds-snc/platform-unified-accounts/commit/50499ff2376f761d885e6ceb3d5f2aa9c9693bf3))
+* **deps:** update all patch dependencies ([#453](https://github.com/cds-snc/platform-unified-accounts/issues/453)) ([4238713](https://github.com/cds-snc/platform-unified-accounts/commit/42387131418413869ae170c978caf2eb4c63ca52))
+* **login:** add APP_HOST env var to login task ([#452](https://github.com/cds-snc/platform-unified-accounts/issues/452)) ([0a5241a](https://github.com/cds-snc/platform-unified-accounts/commit/0a5241a1337d8b06b5f0b05131e7e09ecd75f79d))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#451](https://github.com/cds-snc/platform-unified-accounts/issues/451)) ([8cf13ed](https://github.com/cds-snc/platform-unified-accounts/commit/8cf13edecc261bcacdf1a001c0bef775dd4d7751))
+* **deps:** lock file maintenance ([#456](https://github.com/cds-snc/platform-unified-accounts/issues/456)) ([ed75bb2](https://github.com/cds-snc/platform-unified-accounts/commit/ed75bb2f90b18f9835501c169454850d5c57ecc7))
+* **deps:** update all non-major github action dependencies ([#454](https://github.com/cds-snc/platform-unified-accounts/issues/454)) ([3c8d996](https://github.com/cds-snc/platform-unified-accounts/commit/3c8d996e6f7d0c5f4b464473c69e44de2a8067f1))
+* **deps:** update dependency go to v1.27.4 ([#448](https://github.com/cds-snc/platform-unified-accounts/issues/448)) ([796cb6b](https://github.com/cds-snc/platform-unified-accounts/commit/796cb6b64dc245bc0f170d802354222d4c8c87de))
+* **deps:** update terraform github.com/cds-snc/terraform-modules to v14 ([#445](https://github.com/cds-snc/platform-unified-accounts/issues/445)) ([c6b4c48](https://github.com/cds-snc/platform-unified-accounts/commit/c6b4c48e94e40e2852f635d2fc9ee4bdd20dfff1))
+
 ## [1.7.1](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.0...v1.7.1) (2026-11-18)
 
 
