@@ -16,10 +16,15 @@ data "aws_iam_policy_document" "idp_cleanup_users_get_ssm_parameters" {
 }
 
 resource "aws_ssm_parameter" "idp_cleanup_users_key_json" {
-  name  = "idp_cleanup_users_key_json"
-  type  = "SecureString"
-  value = var.idp_cleanup_users_key_json
-  tags  = local.core_tags
+  name             = "idp_cleanup_users_key_json"
+  type             = "SecureString"
+  value_wo         = var.idp_cleanup_users_key_json
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_sqs_queue" "idp_event_cleanup_users" {

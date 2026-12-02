@@ -461,10 +461,15 @@ resource "aws_lambda_permission" "alarms_slack_database_pgaudit" {
 }
 
 resource "aws_ssm_parameter" "cloudwatch_slack_webhook_url" {
-  name  = "cloudwatch_slack_webhook_url"
-  type  = "SecureString"
-  value = var.cloudwatch_slack_webhook_url
-  tags  = local.core_tags
+  name             = "cloudwatch_slack_webhook_url"
+  type             = "SecureString"
+  value_wo         = var.cloudwatch_slack_webhook_url
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_cloudwatch_metric_alarm" "idp_event_exporter_dlq_messages" {

@@ -13,8 +13,8 @@ module "idp_database" {
   serverless_min_capacity = var.idp_database_min_acu
   serverless_max_capacity = var.idp_database_max_acu
 
-  username  = var.idp_database_admin_username
-  password  = var.idp_database_admin_password
+  username  = data.aws_ssm_parameter.idp_database_admin_username.value
+  password  = data.aws_ssm_parameter.idp_database_admin_password.value
   use_proxy = false
 
   # Enable audit logging to CloudWatch
@@ -54,10 +54,15 @@ resource "aws_rds_cluster_parameter_group" "idp" {
 }
 
 resource "aws_ssm_parameter" "idp_database" {
-  name  = "idp_database"
-  type  = "SecureString"
-  value = var.idp_database
-  tags  = local.core_tags
+  name             = "idp_database"
+  type             = "SecureString"
+  value_wo         = var.idp_database
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_database_host" {
@@ -68,29 +73,57 @@ resource "aws_ssm_parameter" "idp_database_host" {
 }
 
 resource "aws_ssm_parameter" "idp_database_username" {
-  name  = "idp_database_username"
-  type  = "SecureString"
-  value = var.idp_database_username
-  tags  = local.core_tags
+  name             = "idp_database_username"
+  type             = "SecureString"
+  value_wo         = var.idp_database_username
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_database_password" {
-  name  = "idp_database_password"
-  type  = "SecureString"
-  value = var.idp_database_password
-  tags  = local.core_tags
+  name             = "idp_database_password"
+  type             = "SecureString"
+  value_wo         = var.idp_database_password
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_database_admin_username" {
-  name  = "idp_database_admin_username"
-  type  = "SecureString"
-  value = var.idp_database_admin_username
-  tags  = local.core_tags
+  name             = "idp_database_admin_username"
+  type             = "SecureString"
+  value_wo         = var.idp_database_admin_username
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_database_admin_password" {
-  name  = "idp_database_admin_password"
-  type  = "SecureString"
-  value = var.idp_database_admin_password
-  tags  = local.core_tags
+  name             = "idp_database_admin_password"
+  type             = "SecureString"
+  value_wo         = var.idp_database_admin_password
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+data "aws_ssm_parameter" "idp_database_admin_username" {
+  name = "idp_database_admin_username"
+}
+
+data "aws_ssm_parameter" "idp_database_admin_password" {
+  name = "idp_database_admin_password"
 }

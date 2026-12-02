@@ -396,119 +396,204 @@ data "aws_iam_policy_document" "efs_write" {
 # SSM Parameters
 #
 resource "aws_ssm_parameter" "idp_secret_key" {
-  name  = "idp_secret_key"
-  type  = "SecureString"
-  value = var.idp_secret_key
-  tags  = local.core_tags
+  name             = "idp_secret_key"
+  type             = "SecureString"
+  value_wo         = var.idp_secret_key
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_password_reset_secret" {
-  name  = "idp_password_reset_secret"
-  type  = "SecureString"
-  value = var.idp_password_reset_secret
-  tags  = local.core_tags
+  name             = "idp_password_reset_secret"
+  type             = "SecureString"
+  value_wo         = var.idp_password_reset_secret
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_session_cookie_secret" {
-  name  = "idp_session_cookie_secret"
-  type  = "SecureString"
-  value = var.idp_session_cookie_secret
-  tags  = local.core_tags
+  name             = "idp_session_cookie_secret"
+  type             = "SecureString"
+  value_wo         = var.idp_session_cookie_secret
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_admin_username" {
-  name  = "idp_admin_username"
-  type  = "SecureString"
-  value = var.idp_admin_username
-  tags  = local.core_tags
+  name             = "idp_admin_username"
+  type             = "SecureString"
+  value_wo         = var.idp_admin_username
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_admin_password" {
-  name  = "idp_admin_password"
-  type  = "SecureString"
-  value = var.idp_admin_password
-  tags  = local.core_tags
+  name             = "idp_admin_password"
+  type             = "SecureString"
+  value_wo         = var.idp_admin_password
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_loginclient_machine_username" {
-  name  = "idp_loginclient_machine_username"
-  type  = "SecureString"
-  value = var.idp_loginclient_machine_username
-  tags  = local.core_tags
+  name             = "idp_loginclient_machine_username"
+  type             = "SecureString"
+  value_wo         = var.idp_loginclient_machine_username
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 resource "aws_ssm_parameter" "idp_loginclient_pat" {
-  name  = "idp_loginclient_pat"
-  type  = "SecureString"
-  value = var.idp_loginclient_pat
-  tags  = local.core_tags
+  name             = "idp_loginclient_pat"
+  type             = "SecureString"
+  value_wo         = var.idp_loginclient_pat
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_zitadel_org" {
-  name  = "idp_zitadel_org"
-  type  = "SecureString"
-  value = var.idp_zitadel_org
-  tags  = local.core_tags
+  name             = "idp_zitadel_org"
+  type             = "SecureString"
+  value_wo         = var.idp_zitadel_org
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_hcaptcha_secret" {
-  name  = "idp_hcaptcha_secret"
-  type  = "SecureString"
-  value = var.idp_hcaptcha_secret
-  tags  = local.core_tags
+  name             = "idp_hcaptcha_secret"
+  type             = "SecureString"
+  value_wo         = var.idp_hcaptcha_secret
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_hcaptcha_site_key" {
-  name  = "idp_hcaptcha_site_key"
-  type  = "SecureString"
-  value = var.idp_hcaptcha_site_key
-  tags  = local.core_tags
+  name             = "idp_hcaptcha_site_key"
+  type             = "SecureString"
+  value_wo         = var.idp_hcaptcha_site_key
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_freshdesk_api_url" {
-  name  = "idp_freshdesk_api_url"
-  type  = "SecureString"
-  value = var.idp_freshdesk_api_url
-  tags  = local.core_tags
+  name             = "idp_freshdesk_api_url"
+  type             = "SecureString"
+  value_wo         = var.idp_freshdesk_api_url
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_freshdesk_api_key" {
-  name  = "idp_freshdesk_api_key"
-  type  = "SecureString"
-  value = var.idp_freshdesk_api_key
-  tags  = local.core_tags
+  name             = "idp_freshdesk_api_key"
+  type             = "SecureString"
+  value_wo         = var.idp_freshdesk_api_key
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_freshdesk_product_id" {
-  name  = "idp_freshdesk_product_id"
-  type  = "SecureString"
-  value = var.idp_freshdesk_product_id
-  tags  = local.core_tags
+  name             = "idp_freshdesk_product_id"
+  type             = "SecureString"
+  value_wo         = var.idp_freshdesk_product_id
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_freshdesk_group_id" {
-  name  = "idp_freshdesk_group_id"
-  type  = "SecureString"
-  value = var.idp_freshdesk_group_id
-  tags  = local.core_tags
+  name             = "idp_freshdesk_group_id"
+  type             = "SecureString"
+  value_wo         = var.idp_freshdesk_group_id
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_freshdesk_tags" {
-  name  = "idp_freshdesk_tags"
-  type  = "SecureString"
-  value = var.idp_freshdesk_tags
-  tags  = local.core_tags
+  name             = "idp_freshdesk_tags"
+  type             = "SecureString"
+  value_wo         = var.idp_freshdesk_tags
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_notify_api_key" {
-  name  = "idp_notify_api_key"
-  type  = "SecureString"
-  value = var.idp_notify_api_key
-  tags  = local.core_tags
+  name             = "idp_notify_api_key"
+  type             = "SecureString"
+  value_wo         = var.idp_notify_api_key
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_ssm_parameter" "idp_notify_template_id" {
-  name  = "idp_notify_template_id"
-  type  = "SecureString"
-  value = var.idp_notify_template_id
-  tags  = local.core_tags
+  name             = "idp_notify_template_id"
+  type             = "SecureString"
+  value_wo         = var.idp_notify_template_id
+  value_wo_version = 1
+  tags             = local.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
