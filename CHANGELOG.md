@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.3](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.2...v1.7.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* switch to write-only SSM parameters ([#457](https://github.com/cds-snc/platform-unified-accounts/issues/457)) ([25453fb](https://github.com/cds-snc/platform-unified-accounts/commit/25453fb681ed7697f25427f01b3d4dae74f47af5))
+
 ## [1.7.2](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.1...v1.7.2) (2026-12-01)
 
 
