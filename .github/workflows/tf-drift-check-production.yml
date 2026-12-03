@@ -12,32 +12,9 @@ on:
 
 env:
   AWS_REGION: ca-central-1
-  TF_VAR_idp_admin_username: ${{ secrets.PROD_IDP_ADMIN_USERNAME }}
-  TF_VAR_idp_admin_password: ${{ secrets.PROD_IDP_ADMIN_PASSWORD }}
   TF_VAR_client_vpn_access_group_id: ${{ secrets.PROD_CLIENT_VPN_ACCESS_GROUP_ID }}
   TF_VAR_client_vpn_saml_metadata: ${{ secrets.PROD_CLIENT_VPN_SAML_METADATA }}
   TF_VAR_cloudwatch_slack_webhook_url: ${{ secrets.PROD_CLOUDWATCH_ALERT_SLACK_WEBHOOK }}
-  TF_VAR_idp_cleanup_users_key_json: ${{ secrets.PROD_IDP_CLEANUP_USERS_KEY_JSON }}
-  TF_VAR_idp_database_username: ${{ secrets.PROD_IDP_DATABASE_USERNAME }}
-  TF_VAR_idp_database_password: ${{ secrets.PROD_IDP_DATABASE_PASSWORD }}
-  TF_VAR_idp_database_admin_username: ${{ secrets.PROD_IDP_DATABASE_ADMIN_USERNAME }}
-  TF_VAR_idp_database_admin_password: ${{ secrets.PROD_IDP_DATABASE_ADMIN_PASSWORD }}
-  TF_VAR_idp_event_exporter_key_json: ${{ secrets.PROD_IDP_EVENT_EXPORTER_KEY_JSON }}
-  TF_VAR_idp_hcaptcha_secret: ${{ secrets.PROD_IDP_HCAPTCHA_SECRET }}
-  TF_VAR_idp_hcaptcha_site_key: ${{ secrets.PROD_IDP_HCAPTCHA_SITE_KEY }}
-  TF_VAR_idp_freshdesk_api_url: ${{ secrets.PROD_IDP_FRESHDESK_API_URL }}
-  TF_VAR_idp_freshdesk_api_key: ${{ secrets.PROD_IDP_FRESHDESK_API_KEY }}
-  TF_VAR_idp_freshdesk_product_id: ${{ secrets.PROD_IDP_FRESHDESK_PRODUCT_ID }}
-  TF_VAR_idp_freshdesk_group_id: ${{ secrets.PROD_IDP_FRESHDESK_GROUP_ID }}
-  TF_VAR_idp_freshdesk_tags: ${{ secrets.PROD_IDP_FRESHDESK_TAGS }}
-  TF_VAR_idp_loginclient_machine_username: ${{ secrets.PROD_IDP_LOGINCLIENT_MACHINE_USERNAME }}
-  TF_VAR_idp_loginclient_pat: ${{ secrets.PROD_IDP_LOGINCLIENT_PAT }}
-  TF_VAR_idp_zitadel_org: ${{ secrets.PROD_IDP_ZITADEL_ORG }}
-  TF_VAR_idp_notify_api_key: ${{ secrets.PROD_IDP_NOTIFY_API_KEY }}
-  TF_VAR_idp_notify_template_id: ${{ secrets.PROD_IDP_NOTIFY_TEMPLATE_ID }}
-  TF_VAR_idp_password_reset_secret: ${{ secrets.PROD_IDP_PASSWORD_RESET_SECRET }}
-  TF_VAR_idp_secret_key: ${{ secrets.PROD_IDP_SECRET_KEY }}
-  TF_VAR_idp_session_cookie_secret: ${{ secrets.PROD_IDP_SESSION_COOKIE_SECRET }}
   TF_VAR_security_txt_content: ${{ vars.SECURITY_TXT_ALPHA_CANADA_CA }}
 
 permissions: {}

@@ -39,6 +39,31 @@ inputs = {
 
   enable_efs = false
   enable_ses = false
+
+  # Values managed in the AWS console (SSM Parameter Store)
+  idp_admin_password               = "MANAGED_IN_CONSOLE"
+  idp_admin_username               = "MANAGED_IN_CONSOLE"
+  idp_cleanup_users_key_json       = "MANAGED_IN_CONSOLE"
+  idp_database_admin_password      = "MANAGED_IN_CONSOLE"
+  idp_database_admin_username      = "MANAGED_IN_CONSOLE"
+  idp_database_password            = "MANAGED_IN_CONSOLE"
+  idp_database_username            = "MANAGED_IN_CONSOLE"
+  idp_event_exporter_key_json      = "MANAGED_IN_CONSOLE"
+  idp_freshdesk_api_key            = "MANAGED_IN_CONSOLE"
+  idp_freshdesk_api_url            = "MANAGED_IN_CONSOLE"
+  idp_freshdesk_group_id           = "MANAGED_IN_CONSOLE"
+  idp_freshdesk_product_id         = "MANAGED_IN_CONSOLE"
+  idp_freshdesk_tags               = "MANAGED_IN_CONSOLE"
+  idp_hcaptcha_secret              = "MANAGED_IN_CONSOLE"
+  idp_hcaptcha_site_key            = "MANAGED_IN_CONSOLE"
+  idp_loginclient_machine_username = "MANAGED_IN_CONSOLE"
+  idp_loginclient_pat              = "MANAGED_IN_CONSOLE"
+  idp_notify_api_key               = "MANAGED_IN_CONSOLE"
+  idp_notify_template_id           = "MANAGED_IN_CONSOLE"
+  idp_password_reset_secret        = "MANAGED_IN_CONSOLE"
+  idp_secret_key                   = "MANAGED_IN_CONSOLE"
+  idp_session_cookie_secret        = "MANAGED_IN_CONSOLE"
+  idp_zitadel_org                  = "MANAGED_IN_CONSOLE"
 }
 
 include {
