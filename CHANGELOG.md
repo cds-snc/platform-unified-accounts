@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.4](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.3...v1.7.4) (2026-12-03)
+
+
+### Miscellaneous Chores
+
+* remove secrets from workflows ([#459](https://github.com/cds-snc/platform-unified-accounts/issues/459)) ([c979642](https://github.com/cds-snc/platform-unified-accounts/commit/c979642f50f4981869789bd8745cd76de76f61ea))
+
 ## [1.7.3](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.2...v1.7.3) (2026-12-02)
 
 
