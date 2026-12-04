@@ -58,6 +58,16 @@ DefaultInstance:
       Expiry: "15m"
   Restrictions:
     DisallowPublicOrgRegistration: true
+  WebKeys:
+    Config:
+      RSABits: '3072'
+
+SystemDefaults:
+  KeyConfig:
+    Size: 3072
+  SecretGenerators:
+    MachineKeySize: 3072
+    ApplicationKeySize: 3072
 
 OIDC:
   DefaultAccessTokenLifetime: '0.5h'
