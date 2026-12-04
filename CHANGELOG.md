@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.5](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.4...v1.7.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* move signing keys and IdP certificate off 2048-bit RSA ([#461](https://github.com/cds-snc/platform-unified-accounts/issues/461)) ([4067417](https://github.com/cds-snc/platform-unified-accounts/commit/40674179c1140324d4ea6695d9730a59f7a6933c))
+
 ## [1.7.4](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.3...v1.7.4) (2026-12-03)
 
 
