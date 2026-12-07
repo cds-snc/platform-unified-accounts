@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.7.5](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.4...v1.7.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update all patch dependencies ([#464](https://github.com/cds-snc/platform-unified-accounts/issues/464)) ([eec8208](https://github.com/cds-snc/platform-unified-accounts/commit/eec82085a7ce048cf0a550e5502f8f11626c27b9))
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/s3 to v1.117.0 ([#465](https://github.com/cds-snc/platform-unified-accounts/issues/465)) ([935a855](https://github.com/cds-snc/platform-unified-accounts/commit/935a855db3926ceed64f477a288307ab3b286be6))
+* move signing keys and IdP certificate off 2048-bit RSA ([#461](https://github.com/cds-snc/platform-unified-accounts/issues/461)) ([4067417](https://github.com/cds-snc/platform-unified-accounts/commit/40674179c1140324d4ea6695d9730a59f7a6933c))
+
+
+### Miscellaneous Chores
+
+* **deps:** update all non-major github action dependencies ([#463](https://github.com/cds-snc/platform-unified-accounts/issues/463)) ([9be94a2](https://github.com/cds-snc/platform-unified-accounts/commit/9be94a26e55aa43d14c6f93a5ec752326ec6f780))
+
 ## [1.7.4](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.3...v1.7.4) (2026-12-03)
 
 
