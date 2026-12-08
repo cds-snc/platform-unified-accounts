@@ -1,0 +1,21 @@
+function handler(event) {
+    var response = {
+        statusCode: 503,
+        statusDescription: 'Service Unavailable',
+        headers: {
+            'content-type': { value: 'text/html; charset=utf-8' },
+            'cache-control': { value: 'no-store' },
+            'retry-after': { value: '60' },
+            'x-content-type-options': { value: 'nosniff' },
+            'content-security-policy': {
+                value: "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+            }
+        }
+    };
+
+    if (event.request.method !== 'HEAD') {
+        response.body = ${replace(replace(replace(jsonencode(page), "\\u003c", "<"), "\\u003e", ">"), "\\u0026", "&")};
+    }
+
+    return response;
+}
