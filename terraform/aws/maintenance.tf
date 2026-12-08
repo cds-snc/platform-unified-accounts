@@ -29,6 +29,8 @@ resource "aws_cloudfront_function" "maintenance" {
   })
 }
 
+#trivy:ignore:AWS-0010:Logging not required for maintenance distribution
+#trivy:ignore:AWS-0011:WAF not required for maintenance distribution
 resource "aws_cloudfront_distribution" "maintenance" {
   enabled         = true
   is_ipv6_enabled = false
