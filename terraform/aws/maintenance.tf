@@ -29,6 +29,10 @@ resource "aws_cloudfront_function" "maintenance" {
   })
 }
 
+data "aws_cloudfront_cache_policy" "caching_disabled" {
+  name = "Managed-CachingDisabled"
+}
+
 #trivy:ignore:AWS-0010:Logging not required for maintenance distribution
 #trivy:ignore:AWS-0011:WAF not required for maintenance distribution
 resource "aws_cloudfront_distribution" "maintenance" {
@@ -58,7 +62,7 @@ resource "aws_cloudfront_distribution" "maintenance" {
     viewer_protocol_policy = "redirect-to-https"
     allowed_methods        = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
     cached_methods         = ["GET", "HEAD"]
-    cache_policy_id        = "413f160f-6a07-4d31-8da5-d76c09c366a9" # AWS managed CachingDisabled
+    cache_policy_id        = data.aws_cloudfront_cache_policy.caching_disabled.id
 
     function_association {
       event_type   = "viewer-request"
