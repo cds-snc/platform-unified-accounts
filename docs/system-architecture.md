@@ -142,6 +142,14 @@ All ECS tasks and the Lambda run in **private subnets** with no direct internet 
 
 Only the User Portal is exposed to internet traffic through the public ALB. Direct human access to the Zitadel API and console requires the Client VPN. Internal workloads access Zitadel through the internal ALB. OAuth authentication requests are proxied through the User Portal to Zitadel.
 
+### Automatic maintenance failover
+
+The public domain uses Route 53 failover alias records:
+
+- The **primary** alias points directly to the public ALB and evaluates its target health. When its login target group has no healthy targets, Route 53 selects the secondary alias.
+- The **secondary** alias points to CloudFront with a viewer-request function that returns a self-contained maintenance page with HTTP **503**, `Retry-After: 60`, and `Cache-Control: no-store`. It handles every path and HTTP method; HEAD responses omit the body.
+- Route 53 automatically returns to the ALB when its targets recover.
+
 ### Ports & Protocols
 
 | Port | Protocol | Service | Direction | Internet-routable |

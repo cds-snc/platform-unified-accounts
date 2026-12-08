@@ -8,15 +8,40 @@ resource "aws_route53_zone" "idp" {
 }
 
 resource "aws_route53_record" "idp_A" {
-  zone_id = aws_route53_zone.idp.zone_id
-  name    = var.domain
-  type    = "A"
+  zone_id        = aws_route53_zone.idp.zone_id
+  name           = var.domain
+  type           = "A"
+  set_identifier = "idp-primary"
+
+  failover_routing_policy {
+    type = "PRIMARY"
+  }
 
   alias {
     name                   = aws_lb.idp.dns_name
     zone_id                = aws_lb.idp.zone_id
     evaluate_target_health = true
   }
+}
+
+resource "aws_route53_record" "idp_maintenance_A" {
+  zone_id        = aws_route53_zone.idp.zone_id
+  name           = var.domain
+  type           = "A"
+  set_identifier = "idp-maintenance"
+
+  failover_routing_policy {
+    type = "SECONDARY"
+  }
+
+  alias {
+    name                   = aws_cloudfront_distribution.maintenance.domain_name
+    zone_id                = aws_cloudfront_distribution.maintenance.hosted_zone_id
+    evaluate_target_health = false
+  }
+
+  # Convert the existing simple record before adding a second record of its type.
+  depends_on = [aws_route53_record.idp_A]
 }
 
 resource "aws_route53_record" "idp_internal_A" {
