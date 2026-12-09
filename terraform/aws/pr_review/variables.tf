@@ -25,11 +25,6 @@ variable "ecr_policy" {
   type        = string
 }
 
-variable "pr_review_env_ssm_params_get" {
-  description = "ARNs of the SSM parameters the PR review environment is able to read"
-  type        = list(string)
-}
-
 variable "region" {
   description = "AWS region"
   type        = string

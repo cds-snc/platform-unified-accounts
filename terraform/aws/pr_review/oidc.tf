@@ -1,8 +1,6 @@
 locals {
-  pr_review_delete_unused     = "platform-unified-accounts-user-portal-pr-review-delete-unused"
-  pr_review_deploy            = "platform-unified-accounts-user-portal-pr-review-deploy"
-  pr_review_get_vars          = "platform-unified-accounts-pr-review-get-vars"
-  pr_review_env_ssm_param_arn = "arn:aws:ssm:${var.region}:${var.account_id}:parameter/idp-login-pr/env"
+  pr_review_delete_unused = "platform-unified-accounts-user-portal-pr-review-delete-unused"
+  pr_review_deploy        = "platform-unified-accounts-user-portal-pr-review-deploy"
 }
 
 #
@@ -23,11 +21,6 @@ module "github_workflow_roles" {
       name      = local.pr_review_deploy
       repo_name = "platform-unified-accounts-user-portal"
       claim     = "pull_request"
-    },
-    {
-      name      = local.pr_review_get_vars
-      repo_name = "platform-unified-accounts"
-      claim     = "ref:refs/heads/main"
     }
   ]
 
@@ -235,78 +228,6 @@ data "aws_iam_policy_document" "pr_review_delete_unused" {
     ]
     resources = [
       "arn:aws:logs:${var.region}:${var.account_id}:log-group:/aws/lambda/idp-login-pr-*"
-    ]
-  }
-}
-
-#
-# Get env vars from IdP login task definition for PR review environments
-#
-resource "aws_iam_role_policy_attachment" "pr_review_get_vars" {
-  role       = local.pr_review_get_vars
-  policy_arn = aws_iam_policy.pr_review_get_vars.arn
-
-  depends_on = [module.github_workflow_roles]
-}
-
-resource "aws_iam_policy" "pr_review_get_vars" {
-  name   = local.pr_review_get_vars
-  path   = "/"
-  policy = data.aws_iam_policy_document.pr_review_get_vars.json
-  tags   = var.core_tags
-}
-
-data "aws_iam_policy_document" "pr_review_get_vars" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "ecs:ListTasks"
-    ]
-    resources = [
-      "arn:aws:ecs:${var.region}:${var.account_id}:container-instance/idp/*"
-    ]
-  }
-
-  statement {
-    effect = "Allow"
-    actions = [
-      "ecs:DescribeTasks"
-    ]
-    resources = [
-      "arn:aws:ecs:${var.region}:${var.account_id}:cluster/idp",
-      "arn:aws:ecs:${var.region}:${var.account_id}:task/idp/*"
-    ]
-  }
-
-  statement {
-    effect = "Allow"
-    actions = [
-      "ecs:DescribeTaskDefinition"
-    ]
-    resources = [
-      "*"
-    ]
-  }
-
-  statement {
-    effect = "Allow"
-    actions = [
-      "ssm:GetParameter",
-      "ssm:GetParameters",
-    ]
-    resources = concat(
-      var.pr_review_env_ssm_params_get,
-      [local.pr_review_env_ssm_param_arn]
-    )
-  }
-
-  statement {
-    effect = "Allow"
-    actions = [
-      "ssm:PutParameter"
-    ]
-    resources = [
-      local.pr_review_env_ssm_param_arn
     ]
   }
 }
