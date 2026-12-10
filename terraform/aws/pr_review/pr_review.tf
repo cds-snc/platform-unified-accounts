@@ -45,28 +45,3 @@ data "aws_iam_policy_document" "idp_login_pr_vpc_access" {
     resources = ["*"]
   }
 }
-
-resource "aws_iam_role_policy_attachment" "idp_login_pr_ssm_params" {
-  role       = aws_iam_role.idp_login_pr.name
-  policy_arn = aws_iam_policy.idp_login_pr_ssm_params.arn
-}
-
-resource "aws_iam_policy" "idp_login_pr_ssm_params" {
-  name   = "idp-login-pr-ssm-params"
-  path   = "/"
-  policy = data.aws_iam_policy_document.idp_login_pr_ssm_params.json
-  tags   = var.core_tags
-}
-
-data "aws_iam_policy_document" "idp_login_pr_ssm_params" {
-  statement {
-    effect = "Allow"
-    actions = [
-      "ssm:GetParameter",
-      "ssm:GetParameters",
-    ]
-    resources = [
-      local.pr_review_env_ssm_param_arn
-    ]
-  }
-}
