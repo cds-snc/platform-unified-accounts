@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.8.0](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.5...v1.8.0) (2026-12-11)
+
+
+### Features
+
+* maintenance page ([#466](https://github.com/cds-snc/platform-unified-accounts/issues/466)) ([70af1fc](https://github.com/cds-snc/platform-unified-accounts/commit/70af1fc6a99984da88b244c667b0ca65cb2db769))
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2 to v1.49.0 ([#469](https://github.com/cds-snc/platform-unified-accounts/issues/469)) ([0be5de0](https://github.com/cds-snc/platform-unified-accounts/commit/0be5de05d3866aff330184c0017524ee5bc6e61d))
+* lookup CloudFront cache policy ID ([#468](https://github.com/cds-snc/platform-unified-accounts/issues/468)) ([0db8ee2](https://github.com/cds-snc/platform-unified-accounts/commit/0db8ee2f444497437df13d11a9378d34ba94c830))
+* remove the PR review env SSM parameter ([#470](https://github.com/cds-snc/platform-unified-accounts/issues/470)) ([92e7854](https://github.com/cds-snc/platform-unified-accounts/commit/92e7854ed54cf591dd4ab8e7edfab19d674f9ad3))
+
+
+### Miscellaneous Chores
+
+* **deps:** update module golang.org/x/net to v0.64.0 [security] ([#472](https://github.com/cds-snc/platform-unified-accounts/issues/472)) ([ab06df1](https://github.com/cds-snc/platform-unified-accounts/commit/ab06df14f6cbd791bf53962e6760a0d145d3de88))
+* pin Terraform AWS provider verison ([#471](https://github.com/cds-snc/platform-unified-accounts/issues/471)) ([1cd057e](https://github.com/cds-snc/platform-unified-accounts/commit/1cd057e80ab09e4b1b2c20319e2114ef5e8d63cf))
+
 ## [1.7.5](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.4...v1.7.5) (2026-12-07)
 
 
