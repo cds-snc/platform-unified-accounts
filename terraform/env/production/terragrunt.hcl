@@ -26,6 +26,7 @@ inputs = {
     "user.pat.removed"                 = 5
   }
 
+  idp_login_gtm_id             = "GTM-MK25X9C3"
   idp_login_task_cpu           = 1024
   idp_login_task_memory        = 2048
   idp_login_task_desired_count = 1

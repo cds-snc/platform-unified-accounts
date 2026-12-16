@@ -85,6 +85,10 @@ locals {
       "value" = "Host:${var.domain}"
     },
     {
+      "name"  = "GTM_ID",
+      "value" = var.idp_login_gtm_id
+    },
+    {
       "name"  = "HOSTNAME",
       "value" = "0.0.0.0"
     },
