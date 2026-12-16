@@ -10,10 +10,10 @@ locals {
   ssrf_query_arguments_rule = {
     label    = "awswaf:managed:aws:core-rule-set:EC2MetaDataSSRF_QueryArguments"
     priority = 121
-    paths    = [ # OIDC login
-      "/oauth/v2/authorize", 
-      "/oauth/v2/token", 
-      "/oauth/v2/keys", 
+    paths = [ # OIDC login
+      "/oauth/v2/authorize",
+      "/oauth/v2/token",
+      "/oauth/v2/keys",
       "/oidc/v1/userinfo"
     ]
   }
