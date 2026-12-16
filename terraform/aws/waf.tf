@@ -10,7 +10,12 @@ locals {
   ssrf_query_arguments_rule = {
     label    = "awswaf:managed:aws:core-rule-set:EC2MetaDataSSRF_QueryArguments"
     priority = 121
-    paths    = ["/oauth/v2/authorize", "/ui/login/", "/oidc/v1/end_session"] # OIDC login
+    paths    = [ # OIDC login
+      "/oauth/v2/authorize", 
+      "/oauth/v2/token", 
+      "/oauth/v2/keys", 
+      "/oidc/v1/userinfo"
+    ]
   }
   ssrf_body_rule = {
     label    = "awswaf:managed:aws:core-rule-set:EC2MetaDataSSRF_Body"
@@ -672,7 +677,7 @@ resource "aws_wafv2_web_acl" "idp" {
                         field_to_match {
                           uri_path {}
                         }
-                        positional_constraint = "STARTS_WITH"
+                        positional_constraint = "EXACTLY"
                         search_string         = statement.value
                         text_transformation {
                           priority = 0
@@ -1052,7 +1057,7 @@ resource "aws_wafv2_web_acl" "idp_internal" {
                         field_to_match {
                           uri_path {}
                         }
-                        positional_constraint = "STARTS_WITH"
+                        positional_constraint = "EXACTLY"
                         search_string         = statement.value
                         text_transformation {
                           priority = 0
