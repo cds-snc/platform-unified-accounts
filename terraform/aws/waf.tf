@@ -4,10 +4,29 @@ locals {
     "SignalAutomatedBrowser",    # Block integration tests
     "SignalNonBrowserUserAgent", # Blocks API access
   ]
-  excluded_common_rules = [
-    "EC2MetaDataSSRF_BODY",          # Rule is blocking IdP OIDC app creation
-    "EC2MetaDataSSRF_QUERYARGUMENTS" # Rule is blocking IdP OIDC login
-  ]
+
+  # CommonRuleSet rules that are set to count, then blocked by a label match
+  # rule for every path except those listed.
+  ssrf_query_arguments_rule = {
+    label    = "awswaf:managed:aws:core-rule-set:EC2MetaDataSSRF_QueryArguments"
+    priority = 121
+    paths    = ["/oauth/v2/authorize", "/ui/login/", "/oidc/v1/end_session"] # OIDC login
+  }
+  ssrf_body_rule = {
+    label    = "awswaf:managed:aws:core-rule-set:EC2MetaDataSSRF_Body"
+    priority = 122
+    paths = [ # OIDC app creation
+      "/zitadel.management.v1.ManagementService/AddOIDCApp",
+      "/zitadel.management.v1.ManagementService/UpdateOIDCAppConfig",
+    ]
+  }
+  scoped_common_rules = {
+    EC2MetaDataSSRF_QUERYARGUMENTS = local.ssrf_query_arguments_rule
+  }
+  scoped_common_rules_internal = {
+    EC2MetaDataSSRF_QUERYARGUMENTS = local.ssrf_query_arguments_rule
+    EC2MetaDataSSRF_BODY           = local.ssrf_body_rule
+  }
 
   rate_limit_rules = [
     {
@@ -606,9 +625,9 @@ resource "aws_wafv2_web_acl" "idp" {
         vendor_name = "AWS"
 
         dynamic "rule_action_override" {
-          for_each = local.excluded_common_rules
+          for_each = local.scoped_common_rules
           content {
-            name = rule_action_override.value
+            name = rule_action_override.key
             action_to_use {
               count {}
             }
@@ -621,6 +640,59 @@ resource "aws_wafv2_web_acl" "idp" {
       cloudwatch_metrics_enabled = true
       metric_name                = "AWSManagedRulesCommonRuleSet"
       sampled_requests_enabled   = true
+    }
+  }
+
+  dynamic "rule" {
+    for_each = local.scoped_common_rules
+    content {
+      name     = "Block${rule.key}"
+      priority = rule.value.priority
+
+      action {
+        block {}
+      }
+
+      statement {
+        and_statement {
+          statement {
+            label_match_statement {
+              scope = "LABEL"
+              key   = rule.value.label
+            }
+          }
+          statement {
+            not_statement {
+              statement {
+                or_statement {
+                  dynamic "statement" {
+                    for_each = rule.value.paths
+                    content {
+                      byte_match_statement {
+                        field_to_match {
+                          uri_path {}
+                        }
+                        positional_constraint = "STARTS_WITH"
+                        search_string         = statement.value
+                        text_transformation {
+                          priority = 0
+                          type     = "NONE"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      visibility_config {
+        cloudwatch_metrics_enabled = true
+        metric_name                = "Block${rule.key}"
+        sampled_requests_enabled   = true
+      }
     }
   }
 
@@ -933,9 +1005,9 @@ resource "aws_wafv2_web_acl" "idp_internal" {
         vendor_name = "AWS"
 
         dynamic "rule_action_override" {
-          for_each = local.excluded_common_rules
+          for_each = local.scoped_common_rules_internal
           content {
-            name = rule_action_override.value
+            name = rule_action_override.key
             action_to_use {
               count {}
             }
@@ -948,6 +1020,59 @@ resource "aws_wafv2_web_acl" "idp_internal" {
       cloudwatch_metrics_enabled = true
       metric_name                = "AWSManagedRulesCommonRuleSet"
       sampled_requests_enabled   = true
+    }
+  }
+
+  dynamic "rule" {
+    for_each = local.scoped_common_rules_internal
+    content {
+      name     = "Block${rule.key}"
+      priority = rule.value.priority
+
+      action {
+        block {}
+      }
+
+      statement {
+        and_statement {
+          statement {
+            label_match_statement {
+              scope = "LABEL"
+              key   = rule.value.label
+            }
+          }
+          statement {
+            not_statement {
+              statement {
+                or_statement {
+                  dynamic "statement" {
+                    for_each = rule.value.paths
+                    content {
+                      byte_match_statement {
+                        field_to_match {
+                          uri_path {}
+                        }
+                        positional_constraint = "STARTS_WITH"
+                        search_string         = statement.value
+                        text_transformation {
+                          priority = 0
+                          type     = "NONE"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      visibility_config {
+        cloudwatch_metrics_enabled = true
+        metric_name                = "Block${rule.key}"
+        sampled_requests_enabled   = true
+      }
     }
   }
   #
