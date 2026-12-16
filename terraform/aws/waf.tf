@@ -7,28 +7,29 @@ locals {
 
   # CommonRuleSet rules that are set to count, then blocked by a label match
   # rule for every path except those listed.
+  oidc_login_paths = [
+    "/oauth/v2/authorize",
+    "/oauth/v2/token",
+    "/oauth/v2/keys",
+    "/oidc/v1/userinfo"
+  ]
   ssrf_query_arguments_rule = {
     label    = "awswaf:managed:aws:core-rule-set:EC2MetaDataSSRF_QueryArguments"
     priority = 121
-    paths = [ # OIDC login
-      "/oauth/v2/authorize",
-      "/oauth/v2/token",
-      "/oauth/v2/keys",
-      "/oidc/v1/userinfo"
-    ]
+    paths    = local.oidc_login_paths
   }
   ssrf_body_rule = {
     label    = "awswaf:managed:aws:core-rule-set:EC2MetaDataSSRF_Body"
     priority = 122
-    paths = [ # OIDC app creation
-      "/zitadel.management.v1.ManagementService/AddOIDCApp",
-      "/zitadel.management.v1.ManagementService/UpdateOIDCAppConfig",
-    ]
+    paths = concat(
+      local.oidc_login_paths,
+      [
+        "/zitadel.management.v1.ManagementService/AddOIDCApp",
+        "/zitadel.management.v1.ManagementService/UpdateOIDCAppConfig",
+      ]
+    )
   }
   scoped_common_rules = {
-    EC2MetaDataSSRF_QUERYARGUMENTS = local.ssrf_query_arguments_rule
-  }
-  scoped_common_rules_internal = {
     EC2MetaDataSSRF_QUERYARGUMENTS = local.ssrf_query_arguments_rule
     EC2MetaDataSSRF_BODY           = local.ssrf_body_rule
   }
@@ -1010,7 +1011,7 @@ resource "aws_wafv2_web_acl" "idp_internal" {
         vendor_name = "AWS"
 
         dynamic "rule_action_override" {
-          for_each = local.scoped_common_rules_internal
+          for_each = local.scoped_common_rules
           content {
             name = rule_action_override.key
             action_to_use {
@@ -1029,7 +1030,7 @@ resource "aws_wafv2_web_acl" "idp_internal" {
   }
 
   dynamic "rule" {
-    for_each = local.scoped_common_rules_internal
+    for_each = local.scoped_common_rules
     content {
       name     = "Block${rule.key}"
       priority = rule.value.priority
