@@ -267,6 +267,11 @@ variable "idp_password_reset_secret" {
   sensitive   = true
 }
 
+variable "idp_login_gtm_id" {
+  description = "The Google Tag Manager container ID for the IdP login app."
+  type        = string
+}
+
 variable "idp_login_task_cpu" {
   description = "The CPU units for the idp login ECS task."
   type        = number
