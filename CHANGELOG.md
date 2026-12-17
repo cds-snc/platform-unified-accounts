@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.9.0](https://github.com/cds-snc/platform-unified-accounts/compare/v1.8.0...v1.9.0) (2026-12-16)
+
+
+### Features
+
+* **analytics:** add GTM_ID to login task ([#477](https://github.com/cds-snc/platform-unified-accounts/issues/477)) ([d2b09d1](https://github.com/cds-snc/platform-unified-accounts/commit/d2b09d17b5c2d15f916b96f3923e65b75db0dc72))
+
+
+### Bug Fixes
+
+* the public WAF needs the SSRF body exclusion as well ([#479](https://github.com/cds-snc/platform-unified-accounts/issues/479)) ([c30a039](https://github.com/cds-snc/platform-unified-accounts/commit/c30a03901505ffa12c9da4c40bffa7cf18fbf0eb))
+* **waf:** narrow the scope of the SSRF rule exclusions ([#476](https://github.com/cds-snc/platform-unified-accounts/issues/476)) ([26f1515](https://github.com/cds-snc/platform-unified-accounts/commit/26f151575eaa897d1a0e93c61a4e473a7aff5ece))
+
 ## [1.8.0](https://github.com/cds-snc/platform-unified-accounts/compare/v1.7.5...v1.8.0) (2026-12-15)
 
 
