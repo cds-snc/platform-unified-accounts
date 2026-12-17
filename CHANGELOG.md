@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/cds-snc/platform-unified-accounts/compare/v1.9.0...v1.9.1) (2026-12-17)
+
+
+### Miscellaneous Chores
+
+* upgrade Staging GTM ID ([#480](https://github.com/cds-snc/platform-unified-accounts/issues/480)) ([b972e84](https://github.com/cds-snc/platform-unified-accounts/commit/b972e8468de76d98976d4f50674bdecdbb88551e))
+
 ## [1.9.0](https://github.com/cds-snc/platform-unified-accounts/compare/v1.8.0...v1.9.0) (2026-12-16)
 
 
