@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.9.1](https://github.com/cds-snc/platform-unified-accounts/compare/v1.9.0...v1.9.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update all minor dependencies ([#484](https://github.com/cds-snc/platform-unified-accounts/issues/484)) ([2485938](https://github.com/cds-snc/platform-unified-accounts/commit/24859389aaaf7cee78151b1cabb2ecdef50cd092))
+
+
+### Miscellaneous Chores
+
+* **deps:** update all non-major github action dependencies ([#482](https://github.com/cds-snc/platform-unified-accounts/issues/482)) ([35735b3](https://github.com/cds-snc/platform-unified-accounts/commit/35735b3d6e2aa4ca0cd162889913a08430e8df33))
+* **deps:** update all patch dependencies to v1.27.5 ([#483](https://github.com/cds-snc/platform-unified-accounts/issues/483)) ([651cb94](https://github.com/cds-snc/platform-unified-accounts/commit/651cb9489000fe9f291c8816622981b3d3e3ef98))
+* upgrade Staging GTM ID ([#480](https://github.com/cds-snc/platform-unified-accounts/issues/480)) ([b972e84](https://github.com/cds-snc/platform-unified-accounts/commit/b972e8468de76d98976d4f50674bdecdbb88551e))
+
 ## [1.9.0](https://github.com/cds-snc/platform-unified-accounts/compare/v1.8.0...v1.9.0) (2026-12-16)
 
 
